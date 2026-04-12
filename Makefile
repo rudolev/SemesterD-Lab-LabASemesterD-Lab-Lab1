@@ -3,11 +3,13 @@ CC = gcc
 CFLAGS = -m32 -g -Wall
 TARGET1 = count-words
 TARGET2 = addresses
+TARGET3 = base
 SRC_TASK0 = count-words.c
 SRC_TASK1 = addresses.c
+SRC_TASK2 = base.c
 
-# Default target - now builds both
-all: $(TARGET1) $(TARGET2)
+# Default target - builds all three
+all: $(TARGET1) $(TARGET2) $(TARGET3)
 
 # Link count-words
 $(TARGET1): $(SRC_TASK0)
@@ -17,9 +19,13 @@ $(TARGET1): $(SRC_TASK0)
 $(TARGET2): $(SRC_TASK1)
 	$(CC) $(CFLAGS) $(SRC_TASK1) -o $(TARGET2)
 
+# Link base
+$(TARGET3): $(SRC_TASK2)
+	$(CC) $(CFLAGS) $(SRC_TASK2) -o $(TARGET3)
+
 # Clean up build files
 clean:
-	rm -f $(TARGET1) $(TARGET2)
+	rm -f $(TARGET1) $(TARGET2) $(TARGET3)
 
 # Phony targets
 .PHONY: all clean
