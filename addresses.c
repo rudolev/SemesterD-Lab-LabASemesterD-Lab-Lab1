@@ -51,13 +51,30 @@ int secondary(int x)
 
    
     printf("Arrays Mem Layout (T1b):\n");
-
     /* task 1 b here */
+
+    printf("- iarray:   %p, iarray+1:   %p\n", iarray, iarray + 1);
+    printf("- farray:   %p, farray+1:   %p\n", farray, farray + 1);
+    printf("- darray:   %p, darray+1:   %p\n", darray, darray + 1);
+    printf("- carray:   %p, carray+1:   %p\n", carray, carray + 1);
     
     printf("Pointers and arrays (T1d): ");
 
     /* task 1 d here */
-    
+    int* p;
+    iarray2Ptr = iarray2;
+    carray2Ptr = carray2;
+    printf("\n- iarray2 values: ");
+    for(int i = 0; i < 3; i++) {
+        printf("%d ", *(iarray2Ptr + i));
+    }
+
+    printf("\n- carray2 values: ");
+    for(int i = 0; i < 3; i++) {
+        printf("%c ", *(carray2Ptr + i));
+    }
+
+    printf("\n- Uninitialized pointer p: %p\n", p);
 
 }
 
@@ -74,6 +91,10 @@ int main(int argc, char **argv)
     
     printf("Command line arg addresses (T1e):\n");
     /* task 1 e here */
+    for (int i = 0; i < argc; i++) {
+        printf("- argv[%d] address: %p, content: %s, points to: %p\n", 
+                i, (void*)&argv[i], argv[i], (void*)argv[i]);
+    }
     
     return 0;
 }
@@ -93,7 +114,10 @@ void point_at(void *p)
     printf("- dist3: (size_t)&foo - (size_t)p:  %ld\n", dist3);
     
     printf("Check long type mem size (T1a):\n");
+    
     /* part of task 1 a here */
+    printf("- Size of long: %zu bytes\n", sizeof(long));
+    printf("- Size of pointer: %zu bytes\n", sizeof(void *));
 
     printf("- addr0: %p\n", &addr0);
     printf("- addr1: %p\n", &addr1);
