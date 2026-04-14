@@ -1,4 +1,4 @@
-# Variables
+# I used gemini to help me make this makefile.
 CC = gcc
 CFLAGS = -m32 -g -Wall
 
@@ -11,7 +11,6 @@ all: $(TARGETS)
 %: %.c
 	$(CC) $(CFLAGS) $< -o $@
 
-# Clean up all executables in the list
 clean:
 	rm -f $(TARGETS)
 
