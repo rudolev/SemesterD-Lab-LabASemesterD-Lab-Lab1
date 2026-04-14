@@ -6,13 +6,17 @@
 #define FALSE 0
 
 char* map(char *array, int array_length, char (*f) (char)){
-    char* mapped_array = (char*)(malloc(array_length*sizeof(char)));
+    char* mapped_array = (char*)(malloc(array_length * sizeof(char)));
     for (size_t i = 0; i < array_length; i++) {
         mapped_array[i] = f(array[i]);
     }
     return mapped_array;
 }
  
+char my_get(char c) {
+    return (char)fgetc(stdin);
+}
+
 char dprt(char c) {
     printf("%d\n", c);
     return c;
@@ -52,7 +56,9 @@ struct fun_desc {
     char (*function)(char);
 };
 
+// I took this format from the moodle page.
 struct fun_desc menu[] = { 
+        { "<m>y_get", 'm', my_get },     
         { "<r>dprt", 'r', dprt }, 
         { "<c>xprt", 'c', cxprt }, 
         { "<e>ncrypt", 'e', encrypt }, 
@@ -65,11 +71,6 @@ int main(int argc, char **argv) {
     char input[1024];
     char char_storage[5] = "";
     char *carray = calloc(5, sizeof(char));
-    carray[0] = 'a';
-    carray[1] = 'b';
-    carray[2] = 'c';
-    carray[3] = 'd';
-    carray[4] = 'e';
     char chosen_function;
 
     while (1)

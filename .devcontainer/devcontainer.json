@@ -1,12 +1,17 @@
 {
-    "name": "Ubuntu NASM/GDB (32-bit)",
-    "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu",
+    "name": "Ubuntu 24.04 NASM/GDB",
+    "image": "ubuntu:24.04",
     "features": {
         "ghcr.io/devcontainers/features/common-utils:1": {
-            "configureZshAsDefaultShell": false
+            "installZsh": true,
+            "configureZshAsDefaultShell": false,
+            "username": "vscode",
+            "userUid": "1000",
+            "userGid": "1000"
         }
     },
-    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y git bash gdb nasm build-essential gcc-multilib g++-multilib",
+    // Use the feature to ensure packages are installed during build rather than every creation
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y git bash gdb nasm build-essential gcc-multilib g++-multilib valgrind",
     "customizations": {
         "vscode": {
             "extensions": [
